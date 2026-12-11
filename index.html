@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThreeSteps LLC | Fast-Follower Digital Product Studio — Spot. Upgrade. Monetize.</title>
+  <meta
+    name="description"
+    content="ThreeSteps LLC (Marseille) is an ultra-lean Fast-Follower Digital Product Studio. Through our S.O.S. methodology and 3D Process, we spot validated viral hits, fix their UX flaws in two-week sprints, and monetize aggressively. Creators of WikiCards."
+  />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <!-- Google Fonts: Libre Baskerville Italic (Bookman fallback) & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/intro.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/chatbot.css" />
+</head>
+<body>
+  <!-- Accessible Skip Link (Modern Web Guidance) -->
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- ========================================================================
+       Sticky Site Header with Static #steps-merged Lockup & Adaptive Popover Nav
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="static-lockup" href="#top" aria-label="ThreeSteps LLC Home">
+        <svg
+          class="static-lockup-icon"
+          viewBox="0 0 160 120"
+          shape-rendering="geometricPrecision"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M80 0 H160 V40 H120 V80 H80 V120 H0 V80 H40 V40 H80 Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="static-lockup-wordmark">ThreeSteps</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#methodology">S.O.S. &amp; 3D Process</a></li>
+          <li><a href="#wikicards">WikiCards</a></li>
+          <li><a href="#comparison">Teardown</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li>
+            <a
+              class="nav-cta-link"
+              href="https://wikicards.elision.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Play WikiCards ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         HERO & GSAP 3.12.5 3-STEP MECHANICAL + EDITORIAL REVEAL STAGE
+         ====================================================================== -->
+    <section class="hero-stage" aria-labelledby="main-heading">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Marseille · Technopôle de Château-Gombert · Fast-Follower Studio</span>
+        </div>
+
+        <!-- Exact ThreeSteps Logo Reveal Stage (#logo-icon viewBox 160x120 + Act 1/Act 2) -->
+        <div class="brand-reveal-stage" id="brand-reveal-stage">
+          <div class="micro-label-window" aria-hidden="true">
+            <div class="micro-label" id="label-1">Discovery</div>
+            <div class="micro-label" id="label-2">Development</div>
+            <div class="micro-label" id="label-3">Deployment</div>
+          </div>
+
+          <div class="lockup" id="lockup">
+            <div class="icon-wrap" id="icon-wrap">
+              <svg
+                id="logo-icon"
+                viewBox="0 0 160 120"
+                shape-rendering="geometricPrecision"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="ThreeSteps ascending three-step staircase mark"
+              >
+                <defs>
+                  <clipPath id="clip-step-1">
+                    <rect x="0" y="80" width="80" height="40" />
+                  </clipPath>
+                  <clipPath id="clip-step-2">
+                    <path d="M40,40 H120 V80 H80 V82 H40 Z" />
+                  </clipPath>
+                  <clipPath id="clip-step-3">
+                    <path d="M80,0 H160 V40 H120 V42 H80 Z" />
+                  </clipPath>
+                </defs>
+
+                <g id="group-step-1" clip-path="url(#clip-step-1)">
+                  <rect id="step-1" class="step-piston" x="0" y="80" width="80" height="40" fill="currentColor" />
+                </g>
+                <g id="group-step-2" clip-path="url(#clip-step-2)">
+                  <path id="step-2" class="step-piston" d="M40,40 H120 V80 H80 V82 H40 Z" fill="currentColor" />
+                </g>
+                <g id="group-step-3" clip-path="url(#clip-step-3)">
+                  <path id="step-3" class="step-piston" d="M80,0 H160 V40 H120 V42 H80 Z" fill="currentColor" />
+                </g>
+
+                <path
+                  id="steps-merged"
+                  d="M80 0 H160 V40 H120 V80 H80 V120 H0 V80 H40 V40 H80 Z"
+                  fill="currentColor"
+                  opacity="0"
+                />
+              </svg>
+            </div>
+
+            <div class="wordmark-wrap">
+              <div class="wordmark-mask">
+                <div id="wordmark" aria-label="ThreeSteps"><span class="char">T</span><span class="char">h</span><span class="char">r</span><span class="char">e</span><span class="char">e</span><span class="char">S</span><span class="char">t</span><span class="char">e</span><span class="char">p</span><span class="char">s</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-copy" id="hero-copy">
+          <h1 id="main-heading" class="hero-headline" tabindex="-1">
+            Originality is an expensive <span class="serif-italic">R&amp;D tax.</span><br />
+            We let competitors pay it first.
+          </h1>
+          <p class="hero-subheadline">
+            <strong>ThreeSteps LLC</strong> is a Fast-Follower Digital Product Studio engineered around
+            <strong>S.O.S.</strong> (<span class="serif-italic">Smart Observation &amp; Step-Up</span>).
+            We spot viral concepts with amateur UX, rebuild them in ruthless two-week sprints, and
+            monetize them at Temu velocity.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-white" href="#wikicards">
+              <span>Inspect WikiCards Showcase</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button class="btn btn-ghost-on-brand" type="button" data-open-chat>
+              <span>Argue with Customer Care™</span>
+            </button>
+            <button class="btn btn-ghost-on-brand btn-sm" id="btn-replay-intro" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Replay Reveal</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <dl class="hero-metrics-bar" id="hero-metrics">
+        <div class="hero-metric">
+          <dt class="hero-metric-label">Incorporated in Marseille</dt>
+          <dd class="hero-metric-value">2026 · LLC</dd>
+        </div>
+        <div class="hero-metric">
+          <dt class="hero-metric-label">Declared Headcount</dt>
+          <dd class="hero-metric-value">3 Execs + 1 Local AI</dd>
+        </div>
+        <div class="hero-metric">
+          <dt class="hero-metric-label">HQ Footprint (Château-Gombert)</dt>
+          <dd class="hero-metric-value">30 m² Core / 220 m² Flex</dd>
+        </div>
+        <div class="hero-metric">
+          <dt class="hero-metric-label">Self-Hosted Infra Burn</dt>
+          <dd class="hero-metric-value">€42 / mo · €0 R&amp;D Risk</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 1: S.O.S. METHODOLOGY, 3D PROCESS & THE 3 ASCENDING VALUES
+         ====================================================================== -->
+    <section class="section" id="methodology" aria-labelledby="methodology-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">S.O.S. — Smart Observation &amp; Step-Up</span>
+          <h2 id="methodology-heading" class="section-title">
+            The 3D Process: <span class="serif-italic">Spot. Upgrade. Monetize.</span>
+          </h2>
+          <p class="section-lead">
+            Why gamble venture capital on unvalidated creativity when indie developers run free market
+            experiments in public every weekend? Each ascending step of our mark encodes one phase of
+            our industrial pipeline—and one non-negotiable studio value.
+          </p>
+        </div>
+
+        <div class="doctrine-banner">
+          <p class="doctrine-quote">
+            “First-movers get the Hacker News applause and the server bills.
+            <span class="serif-italic">Fast-followers</span> fix three UX bottlenecks, bolt on a
+            referral flywheel, and keep the entire audience.”
+          </p>
+          <dl class="doctrine-meta">
+            <div class="meta-tile">
+              <dt>Legal Structure</dt>
+              <dd>ThreeSteps LLC</dd>
+            </div>
+            <div class="meta-tile">
+              <dt>Studio Base</dt>
+              <dd>Château-Gombert, Marseille</dd>
+            </div>
+            <div class="meta-tile">
+              <dt>Sprint Cadence</dt>
+              <dd>14-Day Modular Cycles</dd>
+            </div>
+            <div class="meta-tile">
+              <dt>Support Margin</dt>
+              <dd>100% Local Ollama GPU</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1: Discovery / Smart Observation -->
+          <article class="step-card">
+            <div>
+              <div class="step-card-top">
+                <span class="step-index">STEP 01 · DISCOVERY</span>
+                <span class="step-verb">Spot</span>
+              </div>
+              <h3>Viral Surveillance &amp; Target Selection</h3>
+              <p>
+                We never brainstorm from a blank whiteboard. We monitor organic breakout traction—like
+                <em>WikiMaster</em>—where user appetite is already proven, but the original execution
+                suffers from sluggish UI, zero retention loops, and naive monetization.
+              </p>
+            </div>
+            <div class="step-value-box">
+              <span class="step-value-label">Value 01 — Smart Observation</span>
+              <p class="step-value-desc">
+                Mandatory Monday 09:00 CET viral trend audits to isolate high-demand, poorly executed
+                digital concepts ready for immediate liberation.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 2: Development / Lean Precision -->
+          <article class="step-card">
+            <div>
+              <div class="step-card-top">
+                <span class="step-index">STEP 02 · DEVELOPMENT</span>
+                <span class="step-verb">Upgrade</span>
+              </div>
+              <h3>Ruthless Lean Rebuild &amp; Self-Hosted Tech</h3>
+              <p>
+                Our operations pipeline reconstructs the target product on ultra-low-cost self-hosted
+                hardware. Reusable code modules, zero cloud markup, and a local uncensored Ollama AI
+                agent keep fixed overhead near zero while shipping twice as fast.
+              </p>
+            </div>
+            <div class="step-value-box">
+              <span class="step-value-label">Value 02 — Lean Precision</span>
+              <p class="step-value-desc">
+                Strict two-week sprints, modular architecture, and 10-minute daily stand-ups engineered
+                to eliminate bottlenecks and developer sentimentality.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 3: Deployment / Relentless Quality -->
+          <article class="step-card">
+            <div>
+              <div class="step-card-top">
+                <span class="step-index">STEP 03 · DEPLOYMENT</span>
+                <span class="step-verb">Monetize</span>
+              </div>
+              <h3>Sub-100ms Polish &amp; Aggressive Viral Loops</h3>
+              <p>
+                We ship a demonstrably faster, sharper product armed with gamified referral pyramids,
+                scarcity timers, and dopamine-calibrated upgrade mechanics inspired by Temu’s most
+                relentless user-acquisition playbooks.
+              </p>
+            </div>
+            <div class="step-value-box">
+              <span class="step-value-label">Value 03 — Relentless Quality</span>
+              <p class="step-value-desc">
+                No release ships without clearing a strict UX speed gate and fixing at least three major
+                structural flaws of the original competitor.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: FLAGSHIP PRODUCT — WIKICARDS (AUTHENTIC LIVE SCREENSHOTS)
+         ====================================================================== -->
+    <section class="section section-surface" id="wikicards" aria-labelledby="wikicards-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Flagship Product · Live Production Capture</span>
+          <h2 id="wikicards-heading" class="section-title">
+            WikiCards: Free Human Knowledge, <span class="serif-italic">Monetized as a Gacha TCG.</span>
+          </h2>
+          <p class="section-lead">
+            Built for the 16–30 student, gamer, and TCG collector demographic, <strong>WikiCards</strong>
+            transforms live Wikipedia articles into collectible cards whose rarity updates dynamically
+            from real-time monthly Wikimedia pageviews—complete with <strong>Wikifeet (₩)</strong>
+            currency, a player auction house, and the <strong>WikiSino</strong> probability upgrader.
+          </p>
+        </div>
+
+        <div class="wikicards-hero-card">
+          <div>
+            <h3>Real-Time Wikimedia View-Driven Rarity Matrix</h3>
+            <p class="section-lead">
+              Every pack pulls 6 live articles straight from Wikipedia. Traffic spikes turn obscure
+              pages into coveted gold Legendaries overnight. Launch the live production build right now
+              and claim your referral boost with promo code <code>STEP-UP-5X</code>.
+            </p>
+            <div class="wikicards-badges" aria-label="WikiCards Dynamic Rarity Scale">
+              <span class="rarity-pill"><span class="rarity-dot" style="--dot-color:#7ce0b8"></span>C · &lt;50 views (52%)</span>
+              <span class="rarity-pill"><span class="rarity-dot" style="--dot-color:#73b7ff"></span>PC · 50+ views (30%)</span>
+              <span class="rarity-pill"><span class="rarity-dot" style="--dot-color:#b48cff"></span>R · 250+ views (12%)</span>
+              <span class="rarity-pill"><span class="rarity-dot" style="--dot-color:#ff85b3"></span>SR · 1,000+ views (4.2%)</span>
+              <span class="rarity-pill"><span class="rarity-dot" style="--dot-color:#ffad4d"></span>UR · 5,000+ views (1.5%)</span>
+              <span class="rarity-pill"><span class="rarity-dot" style="--dot-color:#f4c430"></span>L · 20,000+ views (0.3%)</span>
+            </div>
+          </div>
+
+          <a
+            class="btn btn-brand"
+            href="https://wikicards.elision.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Launch Live App</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 4 Authentic Live Captures from https://wikicards.elision.dev/ -->
+        <div class="showcase-grid">
+          <figure class="showcase-figure">
+            <div class="browser-chrome" aria-hidden="true">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-url">https://wikicards.elision.dev/ · Booster Hub</span>
+            </div>
+            <button
+              class="screenshot-zoom-btn"
+              type="button"
+              data-title="WikiCards — Main Booster Hub & Real-Time Wikimedia Rarity Scale"
+              aria-label="Inspect full-size screenshot: WikiCards Main Booster Hub and Rarity Scale"
+            >
+              <img
+                src="/assets/screenshots/wikicards-booster-hub.png"
+                alt="Live WikiCards dashboard showing 3,323 Wikifeet balance, a sealed Wikipedia booster pack ready to rip, and the six-tier monthly pageview rarity table."
+                width="1024"
+                height="760"
+                loading="lazy"
+              />
+              <span class="zoom-badge" aria-hidden="true">Click to Inspect ⤢</span>
+            </button>
+            <figcaption class="showcase-caption">
+              <span class="showcase-caption-tag">Capture 01 · Acquisition &amp; Hook</span>
+              <h3>Wikipedia-Native Dark UI &amp; Instant Pack Ripping</h3>
+              <p>
+                Weaponizes Wikipedia’s familiar editorial aesthetic while embedding scheduled free
+                <code>0 ₩</code> booster drops, notification FOMO badges, and transparent drop odds
+                from Common (<code>52%</code>) to Legendary (<code>0.3%</code>).
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="showcase-figure">
+            <div class="browser-chrome" aria-hidden="true">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-url">https://wikicards.elision.dev/ · Live 6-Card Pull</span>
+            </div>
+            <button
+              class="screenshot-zoom-btn"
+              type="button"
+              data-title="WikiCards — Live 6-Card Booster Reveal & Super Rare Pull"
+              aria-label="Inspect full-size screenshot: WikiCards Live 6-Card Pack Reveal"
+            >
+              <img
+                src="/assets/screenshots/wikicards-pack-reveal.png"
+                alt="Six newly drawn Wikipedia cards revealed in WikiCards, featuring mint Common cards alongside a pink Super Rare Fede Álvarez card with 1,844 monthly views."
+                width="1024"
+                height="864"
+                loading="lazy"
+              />
+              <span class="zoom-badge" aria-hidden="true">Click to Inspect ⤢</span>
+            </button>
+            <figcaption class="showcase-caption">
+              <span class="showcase-caption-tag">Capture 02 · Dopamine Loop</span>
+              <h3>Live Wikimedia Pulls &amp; One-Click Re-Roll Flow</h3>
+              <p>
+                Each card pulls live article summaries, thumbnails, and verified view counts—paired
+                with an immediate green <strong>“Re-open Booster”</strong> trigger engineered to
+                maximize cards drawn per session.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="showcase-figure">
+            <div class="browser-chrome" aria-hidden="true">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-url">https://wikicards.elision.dev/ · Legendary Binder (392 Cards)</span>
+            </div>
+            <button
+              class="screenshot-zoom-btn"
+              type="button"
+              data-title="WikiCards — Collection Binder & Gold Legendary Tier (20,000+ Views)"
+              aria-label="Inspect full-size screenshot: WikiCards Collection Binder showing gold Legendary cards"
+            >
+              <img
+                src="/assets/screenshots/wikicards-collection-binder.png"
+                alt="WikiCards collection binder displaying 392 collected Wikipedia cards filtered by rarity, topped by gold Legendary cards Artificial Intelligence (93,593 views), Blue Whale (29,550 views), and Claude Monet (27,378 views)."
+                width="1024"
+                height="864"
+                loading="lazy"
+              />
+              <span class="zoom-badge" aria-hidden="true">Click to Inspect ⤢</span>
+            </button>
+            <figcaption class="showcase-caption">
+              <span class="showcase-caption-tag">Capture 03 · Collection &amp; Status</span>
+              <h3>High-Velocity Binder, Foil GIFs &amp; Duplicate Recycling</h3>
+              <p>
+                Instant client-side filtering across themes, rarities, metallic <code>GIF</code>
+                variants, and pageview rankings—showing flagship gold Legendaries like
+                <em>Artificial Intelligence</em> (<code>93,593 views</code>).
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="showcase-figure">
+            <div class="browser-chrome" aria-hidden="true">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <span class="browser-url">https://wikicards.elision.dev/ · WikiSino Card Upgrader</span>
+            </div>
+            <button
+              class="screenshot-zoom-btn"
+              type="button"
+              data-title="WikiCards — WikiSino Probability Wheel & Wikifeet (₩) Card Upgrader"
+              aria-label="Inspect full-size screenshot: WikiCards WikiSino Card Upgrader"
+            >
+              <img
+                src="/assets/screenshots/wikicards-wikisino-upgrader.png"
+                alt="WikiSino Card Upgrader staking three Ultra Rare philosopher cards (Montesquieu, Voltaire, Socrates) on a 27% circular probability gauge with a Wikifeet boost slider to roll for a gold Legendary card."
+                width="1024"
+                height="760"
+                loading="lazy"
+              />
+              <span class="zoom-badge" aria-hidden="true">Click to Inspect ⤢</span>
+            </button>
+            <figcaption class="showcase-caption">
+              <span class="showcase-caption-tag">Capture 04 · Retention &amp; Sink Mechanics</span>
+              <h3>WikiSino™: Gambling Enlightenment Philosophers for Gold</h3>
+              <p>
+                Why let players hoard duplicates when they can stake <em>Montesquieu</em>,
+                <em>Voltaire</em>, and <em>Socrates</em> on a <code>27%</code> probability wheel—or
+                burn extra <strong>Wikifeet (₩)</strong> to juice the odds?
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: COMPETITIVE TEARDOWN (WIKIMASTER VS. WIKICARDS) & REFERRAL LOOP
+         ====================================================================== -->
+    <section class="section section-light" id="comparison" aria-labelledby="comparison-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Competitive Teardown · Step-Up Proof</span>
+          <h2 id="comparison-heading" class="section-title">
+            WikiMaster Validated the Market. <span class="serif-italic">WikiCards Took the Lunch.</span>
+          </h2>
+          <p class="section-lead">
+            Per our <strong>Relentless Quality</strong> mandate, we never clone a product without
+            eliminating at least three structural UX failures of the incumbent—then pairing it with
+            predatory growth mechanics.
+          </p>
+        </div>
+
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="comparison-table-caption"
+          class="table-wrapper"
+        >
+          <table class="comparison-table">
+            <caption id="comparison-table-caption">
+              Head-to-head architectural and commercial teardown: WikiMaster vs. WikiCards by ThreeSteps LLC
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">WikiMaster (The Earnest Pioneer)</th>
+                <th scope="col">WikiCards (ThreeSteps S.O.S. Upgrade)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Market Validation Cost</th>
+                <td>Months of trial-and-error ideation and organic community building.</td>
+                <td><strong>€0.00.</strong> Audited on a Monday morning after demand was already proven.</td>
+              </tr>
+              <tr>
+                <th scope="row">UX Speed &amp; Interface</th>
+                <td>Dated trivia pacing, sluggish transitions, high bounce rate among Gen-Z users.</td>
+                <td><strong>Sub-100ms instant pack-rip flow</strong> styled in crisp dark-mode Vector UI for 16–30-year-olds.</td>
+              </tr>
+              <tr>
+                <th scope="row">Rarity &amp; Meta Engine</th>
+                <td>Static or manually curated article difficulty tiers that go stale.</td>
+                <td><strong>Live Wikimedia API pageview arbitrage</strong> across 6 tiers (<code>C</code> to <code>L</code>) + Metallic <code>GIF</code> foils.</td>
+              </tr>
+              <tr>
+                <th scope="row">Economy &amp; Sink Loops</th>
+                <td>Linear collection with limited endgame tension once packs are opened.</td>
+                <td><strong>Wikifeet (₩) economy, Live Auction House, and WikiSino™</strong> (Upgrader wheel, Higher/Lower, Double-or-Nothing).</td>
+              </tr>
+              <tr>
+                <th scope="row">User Acquisition</th>
+                <td>Polite word-of-mouth and wholesome organic sharing.</td>
+                <td><strong>Temu-inspired gamified referral loops</strong> turning every college group chat into an unpaid ad network.</td>
+              </tr>
+              <tr>
+                <th scope="row">Customer Support</th>
+                <td>Human-moderated inbox that scales poorly during traffic spikes.</td>
+                <td><strong>24/7 local uncensored Ollama agent</strong> gaslighting users into inviting 5 friends at €0 marginal cost.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Satirical Temu-Grade Referral Widget -->
+        <div class="referral-trap-card">
+          <div>
+            <span class="section-kicker">Live Growth Engine Demo · Inspired by Temu</span>
+            <h3 class="section-title referral-trap-title">
+              You Are <span class="serif-italic">99.7%</span> Away From a Free Legendary Pack!
+            </h3>
+            <p class="referral-trap-desc">
+              Experience our proprietary <strong>Asymptotic Referral Funnel™</strong>. Every friend you
+              spam cuts the remaining distance in half—mathematically guaranteeing infinite viral
+              impressions and zero free giveaways.
+            </p>
+          </div>
+
+          <div class="referral-progress-wrap">
+            <div class="referral-progress-top">
+              <span>Legendary Spin Unlock Progress</span>
+              <span class="referral-percent" id="referral-percent">99.70%</span>
+            </div>
+            <progress
+              class="referral-bar"
+              id="referral-progress"
+              max="100"
+              value="99.7"
+              aria-label="Legendary Spin Unlock Progress"
+            ></progress>
+            <p class="referral-fineprint" id="referral-status" aria-live="polite">
+              Only 0.30% remaining! Click below to copy invite code STEP-UP-5X and rope in 1 friend.
+            </p>
+            <button class="btn btn-brand" id="btn-referral-spin" type="button">
+              <span>Invite 1 Friend &amp; Copy Code (STEP-UP-5X)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: EXECUTIVE LEADERSHIP (CYPRIEN, MAËL, ROBIN)
+         ====================================================================== -->
+    <section class="section" id="leadership" aria-labelledby="leadership-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">3-Executive Flat Hierarchy · Zero Middle Management</span>
+          <h2 id="leadership-heading" class="section-title">
+            Three Co-Founders. Zero Ethics Board. <span class="serif-italic">Maximum Aura.</span>
+          </h2>
+          <p class="section-lead">
+            Operating out of Technopôle de Château-Gombert in Marseille, ThreeSteps coordinates
+            Viral Growth, Lean Engineering, and pure Executive Gravitas without a single wasted salary.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Cyprien — CEO -->
+          <article class="exec-card exec-card--aura">
+            <div>
+              <div class="exec-header">
+                <div class="exec-monogram" aria-hidden="true">C</div>
+                <div>
+                  <span class="exec-role">Chief Executive Officer (CEO)</span>
+                  <h3 class="exec-name">Cyprien</h3>
+                </div>
+              </div>
+              <p class="exec-bio">
+                Full-time custodian of the studio’s <strong>CEO Aura</strong>. Cyprien sets macro
+                posture, walks slowly past glass whiteboards in Marseille, and projects immovable
+                founder conviction during investor Espresso briefings. Has never opened Jira; radiates
+                10× valuation multiples by sheer atmospheric presence.
+              </p>
+            </div>
+            <ul class="exec-kpis">
+              <li><strong>Primary Deliverable:</strong> Unquantifiable Executive Aura (99.9th pct)</li>
+              <li><strong>Commits Pushed (YTD):</strong> 0 (delegated to “visionary alignment”)</li>
+              <li><strong>Signature Move:</strong> Nodding silently until margins improve</li>
+            </ul>
+          </article>
+
+          <!-- Maël — COO / Head of Lean & Operations -->
+          <article class="exec-card">
+            <div>
+              <div class="exec-header">
+                <div class="exec-monogram" aria-hidden="true">M</div>
+                <div>
+                  <span class="exec-role">COO · Head of Lean &amp; Operations</span>
+                  <h3 class="exec-name">Maël</h3>
+                </div>
+              </div>
+              <p class="exec-bio">
+                The entire technical, operational, and design engine behind the curtain. Maël directs
+                production architecture, 14-day Lean sprints, UX/UI speed gates, brand identity,
+                acquisition plumbing, and our self-hosted bare-metal infrastructure—including our
+                zero-cost local Ollama customer care stack.
+              </p>
+            </div>
+            <ul class="exec-kpis">
+              <li><strong>Primary Deliverable:</strong> Sub-100ms builds &amp; self-hosted GPU stack</li>
+              <li><strong>Stand-Up Tolerance:</strong> 10 minutes flat (hard mic cut at 10:01)</li>
+              <li><strong>Signature Move:</strong> Replacing €4k/mo SaaS bills with 60 lines of code</li>
+            </ul>
+          </article>
+
+          <!-- Robin — CMO / Head of Growth -->
+          <article class="exec-card">
+            <div>
+              <div class="exec-header">
+                <div class="exec-monogram" aria-hidden="true">R</div>
+                <div>
+                  <span class="exec-role">CMO · Head of Viral Growth</span>
+                  <h3 class="exec-name">Robin</h3>
+                </div>
+              </div>
+              <p class="exec-bio">
+                Architect of our Monday morning trend-surveillance radar and competitive teardowns.
+                Robin identified the <em>WikiMaster</em> opportunity, dissected its retention gaps, and
+                engineered the Temu-grade gamified referral mechanics propelling WikiCards across
+                16–30 student and gaming communities.
+              </p>
+            </div>
+            <ul class="exec-kpis">
+              <li><strong>Primary Deliverable:</strong> Viral target dossiers &amp; referral flywheels</li>
+              <li><strong>Target CAC:</strong> €0.00 (users recruit their own replacements)</li>
+              <li><strong>Signature Move:</strong> Calling blatant cloning “market benchmarking”</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: MULTI-YEAR EXPANSION ROADMAP (2027 – 2029+)
+         ====================================================================== -->
+    <section class="section section-surface" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Forward Trajectory · 2027 – 2029+</span>
+          <h2 id="roadmap-heading" class="section-title">
+            Scaling the <span class="serif-italic">Step-Up Machine.</span>
+          </h2>
+          <p class="section-lead">
+            WikiCards is merely proof-of-pipeline. Once an acquisition engine is built in modular
+            blocks, every new viral wave is just another two-week sprint away.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <span class="roadmap-year">2027 · MOBILE ESCALATION</span>
+            <h3>Native iOS &amp; Android App</h3>
+            <p>
+              Bringing WikiCards straight to lock screens with 120Hz pack-tearing haptics, push
+              notifications timed strictly to free booster cooldowns, and one-tap contact-list referral
+              blasts for peak campus virality.
+            </p>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-year">2028 · MONETIZATION DEALS</span>
+            <h3>Strategic Partnerships</h3>
+            <p>
+              Creator-sponsored seasonal boosters, collegiate TCG tournament circuits, and branded
+              thematic decks—turning organic cultural traffic spikes into high-margin sponsored pack
+              events.
+            </p>
+          </article>
+
+          <article class="roadmap-card">
+            <span class="roadmap-year">2029+ · PORTFOLIO CLONING</span>
+            <h3>Multi-Product Expansion</h3>
+            <p>
+              Replicating the S.O.S. + self-hosted Ollama playbook across four additional consumer
+              verticals. Wherever an indie hit stumbles on UX, ThreeSteps will be live fourteen days
+              later.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER WITH STATIC #steps-merged SVG LOCKUP
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="static-lockup" href="#top" aria-label="Back to top — ThreeSteps LLC">
+            <svg
+              class="static-lockup-icon"
+              viewBox="0 0 160 120"
+              shape-rendering="geometricPrecision"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M80 0 H160 V40 H120 V80 H80 V120 H0 V80 H40 V40 H80 Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span class="static-lockup-wordmark">ThreeSteps</span>
+          </a>
+          <p class="footer-tagline">
+            <strong>ThreeSteps LLC</strong> — Fast-Follower Digital Product Studio.<br />
+            Technopôle de Château-Gombert, 13013 Marseille, France.<br />
+            <span class="serif-italic">S.O.S. · Smart Observation &amp; Step-Up.</span>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Studio Architecture</h2>
+          <ul class="footer-links">
+            <li><a href="#methodology">S.O.S. &amp; 3D Process</a></li>
+            <li><a href="#wikicards">WikiCards Live Showcase</a></li>
+            <li><a href="#comparison">WikiMaster vs. WikiCards</a></li>
+            <li><a href="#leadership">Executive Leadership</a></li>
+            <li><a href="#roadmap">2027–2029+ Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Live Endpoints</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="https://wikicards.elision.dev/" target="_blank" rel="noopener noreferrer">
+                WikiCards Production App ↗
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="footer-link-btn"
+                data-open-chat
+              >
+                Open ThreeSteps Customer Care™ (Local Ollama)
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ThreeSteps LLC (Marseille). All validated competitor concepts gratefully upgraded.</span>
+        <span>Powered by Lean Precision &amp; Self-Hosted Uncensored Local AI.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL LIGHTBOX FOR FULL-RESOLUTION WIKICARDS SCREENSHOTS
+       ======================================================================== -->
+  <dialog
+    id="lightbox-dialog"
+    class="lightbox-dialog"
+    closedby="any"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="lightbox-header">
+      <h1 id="lightbox-title">WikiCards Gameplay Capture</h1>
+      <form method="dialog">
+        <button class="btn btn-outline-dark btn-sm" value="close" autofocus>Close (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img
+        id="lightbox-img"
+        src="/assets/screenshots/wikicards-booster-hub.png"
+        alt="Expanded WikiCards screenshot"
+        width="1024"
+        height="760"
+      />
+    </div>
+  </dialog>
+
+  <!-- ========================================================================
+       FLOATING CHATBOT: THREESTEPS CUSTOMER CARE™ (NON-MODAL POPOVER DIALOG)
+       ======================================================================== -->
+  <button
+    class="chat-fab"
+    type="button"
+    popovertarget="chat-dialog"
+    popovertargetaction="toggle"
+    aria-controls="chat-dialog"
+  >
+    <span class="chat-fab-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path
+        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span class="chat-fab-label">Customer Care™</span>
+  </button>
+
+  <dialog
+    id="chat-dialog"
+    class="chat-dialog"
+    popover="manual"
+    aria-labelledby="chat-title"
+  >
+    <div class="chat-header">
+      <div class="chat-title-group">
+        <h2 id="chat-title" class="chat-title">ThreeSteps Customer Care™</h2>
+        <div class="chat-status">
+          <span class="chat-status-indicator" id="chat-status-dot" aria-hidden="true"></span>
+          <span id="chat-status-text">Connecting to local Ollama…</span>
+        </div>
+      </div>
+      <button
+        class="chat-close-btn"
+        type="button"
+        popovertarget="chat-dialog"
+        popovertargetaction="hide"
+        aria-label="Close Customer Care chat"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages" aria-live="polite">
+      <div class="chat-bubble chat-bubble--assistant">Welcome to ThreeSteps Customer Care™ — proudly powered by a zero-wage local uncensored Ollama GPU model in Marseille so Maël never has to hire human support.
+
+Ask me how we “upgraded” WikiMaster into WikiCards, what Cyprien’s CEO Aura actually does, or how many friends you need to spam to unlock your 99.7% complete Free Legendary Booster!</div>
+    </div>
+
+    <div class="chat-prompts" aria-label="Suggested satirical questions">
+      <button
+        class="chat-prompt-chip"
+        type="button"
+        data-prompt="Be honest: didn't ThreeSteps just shamelessly clone WikiMaster?"
+      >
+        Did you clone WikiMaster?
+      </button>
+      <button
+        class="chat-prompt-chip"
+        type="button"
+        data-prompt="What does Cyprien actually do all day as CEO?"
+      >
+        Cyprien's CEO Aura?
+      </button>
+      <button
+        class="chat-prompt-chip"
+        type="button"
+        data-prompt="How do WikiSino and Wikifeet (₩) monetize Wikipedia articles?"
+      >
+        WikiSino &amp; Wikifeet (₩)?
+      </button>
+    </div>
+
+    <form class="chat-form" id="chat-form">
+      <label for="chat-input" class="visually-hidden">Ask ThreeSteps Customer Care a question</label>
+      <input
+        id="chat-input"
+        class="chat-input"
+        type="text"
+        name="message"
+        placeholder="Challenge our ethics or ask for free packs…"
+        maxlength="600"
+        required
+      />
+      <button class="chat-send-btn" id="chat-send-btn" type="submit">Send</button>
+    </form>
+  </dialog>
+
+  <!-- Local GSAP 3.12.5 + Modular Vanilla JS -->
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/js/intro.js" defer></script>
+  <script src="/js/nav-and-ui.js" defer></script>
+  <script src="/js/chatbot.js" defer></script>
+</body>
+</html>

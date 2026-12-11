@@ -1,0 +1,185 @@
+/* ==========================================================================
+   ThreeSteps LLC — Brand Design Tokens & Modern Reset
+   Palette: Brand Blue #391DF2 · Pure White #FFFFFF · Studio Black #0D0D12
+   Typography: Bookman Old Style / Libre Baskerville Italic & Inter
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette (strictly from ThreeSteps_Logo_Reveal_Animation_1.html & Artboard-5.svg) */
+  --color-brand: #391df2;
+  --color-brand-bright: #5a42ff;
+  --color-brand-deep: #2912bd;
+  --color-brand-tint: rgba(57, 29, 242, 0.14);
+  --color-brand-glow: rgba(57, 29, 242, 0.38);
+
+  --color-white: #ffffff;
+  --color-studio: #0d0d12;
+  --color-surface-1: #13131b;
+  --color-surface-2: #191924;
+  --color-surface-light: #f6f6fb;
+
+  /* Text & Borders (WCAG AA+ contrast calibrated) */
+  --color-text-primary: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.74);
+  --color-text-subtle: rgba(255, 255, 255, 0.56);
+  --color-text-on-light: #0d0d12;
+  --color-text-muted-on-light: #434356;
+
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --color-border-on-light: rgba(13, 13, 18, 0.12);
+
+  /* Semantic Status Accents */
+  --color-accent-gold: #f4c430;
+  --color-accent-mint: #3ad29f;
+  --color-accent-danger: #ff5c77;
+
+  /* Typography */
+  --font-serif-brand: 'Bookman Old Style', 'URW Bookman', 'Libre Baskerville', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
+
+  /* Fluid Responsive Type Scale (Modern Web Guidance: font-relative min/max, max <= 2.5x min) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.05rem + 0.9vw, 1.65rem);
+  --text-2xl: clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem);
+  --text-3xl: clamp(1.9rem, 1.3rem + 2.5vw, 3.2rem);
+  --text-hero: clamp(1.95rem, 1.25rem + 2.85vw, 3.55rem);
+
+  /* Layout & Spacing */
+  --container-max: 76rem;
+  --header-height: 4.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Elevation & Motion */
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.42);
+  --shadow-glow: 0 14px 38px rgba(57, 29, 242, 0.42);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  overflow-x: clip;
+  background-color: var(--color-studio);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-block-size: 100dvh;
+  overflow-x: clip;
+  background-color: var(--color-studio);
+  color: var(--color-text-primary);
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Offset anchor scroll targets beneath sticky header */
+[id] {
+  scroll-margin-block-start: calc(var(--header-height) + 1.5rem);
+}
+
+/* Accessible Focus Rings (WCAG 2.4.7 & 1.4.11 >= 3:1 contrast) */
+:where(a:any-link, button, input, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.section-light :where(a:any-link, button, input, textarea, [tabindex="0"]):focus-visible {
+  outline-color: var(--color-brand);
+}
+
+/* Visually Hidden Utility (Modern Web Guidance Accessibility Standard) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  color: var(--color-brand);
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+}
+
+/* Editorial Brand Accent Utility */
+.serif-italic {
+  font-family: var(--font-serif-brand);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Popover Polyfill Progressive Fallback Guard */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Modal Dialog Scroll Containment (Modern Web Guidance Dialog Standard) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

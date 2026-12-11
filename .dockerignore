@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+.env.*
+node_modules
+*.log
+README.md
+ThreeSteps.md
+ThreeSteps_Logo_Reveal_Animation_1.html
+Artboard-5.svg
+p2.svg

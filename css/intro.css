@@ -1,0 +1,361 @@
+/* ==========================================================================
+   ThreeSteps LLC — Hero Stage & GSAP 3.12.5 Logo Reveal Sequence
+   Adapted from ThreeSteps_Logo_Reveal_Animation_1.html for a scrollable site
+   ========================================================================== */
+
+.hero-stage {
+  --bg: var(--color-brand);
+  --fg: var(--color-white);
+
+  position: relative;
+  min-block-size: calc(100dvh - var(--header-height));
+  inline-size: 100%;
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.5rem, 3.2vh, 2.6rem) clamp(1.5rem, 3vh, 2.4rem);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Subtle architectural grid texture inside Brand Blue stage */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 42%, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  inline-size: min(100%, var(--container-max));
+  margin-inline: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.05rem, 2.2vh, 1.75rem);
+}
+
+/* Top Studio Pill Badge */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.42rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(13, 13, 18, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.hero-eyebrow-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-accent-mint);
+  box-shadow: 0 0 10px var(--color-accent-mint);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   GSAP Brand Reveal Stage Container (Container Query Driven — Zero Clipping)
+   ========================================================================== */
+.brand-reveal-stage {
+  position: relative;
+  inline-size: min(100%, 58rem);
+  min-block-size: clamp(6.5rem, 14.5vw, 11rem);
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.5rem 2.1rem;
+}
+
+.lockup {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.4cqw;
+  will-change: transform;
+}
+
+.icon-wrap {
+  position: relative;
+  width: clamp(3.6rem, 15.5cqw, 9.6rem);
+  height: clamp(2.7rem, 11.625cqw, 7.2rem);
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+#logo-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  color: var(--fg);
+}
+
+.step-piston {
+  will-change: transform;
+}
+
+/* Wordmark optically aligned vertically with the 3-step icon */
+.wordmark-wrap {
+  transform: translateY(0.35cqw);
+  display: flex;
+  align-items: center;
+}
+
+/* Generous outer mask so italic slant & "p" descender are NEVER clipped */
+.wordmark-mask {
+  overflow: hidden;
+  font-size: clamp(2.25rem, 7.2cqw, 4.55rem);
+  line-height: 1;
+  padding: 0.26em 0.24em 0.42em 0.14em;
+  margin: -0.26em -0.24em -0.42em -0.14em;
+}
+
+#wordmark {
+  font-family: var(--font-serif-brand);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1em;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+/* Safe CSS initial state prevents flash before GSAP initializes */
+.char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Act 1: Clean Minimalist Micro-Labels Beneath Centered Icon */
+.micro-label-window {
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  transform: translateX(-50%);
+  width: min(88cqw, 24rem);
+  height: 1.85rem;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.micro-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.74rem, 1.6cqw, 0.92rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Reduced Motion Fallback: ensure final lockup is immediately readable */
+@media (prefers-reduced-motion: reduce) {
+  .char {
+    opacity: 1;
+    transform: none;
+  }
+  #steps-merged {
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   Hero Copywriting & Actions (Revealed smoothly right after Act 2)
+   ========================================================================== */
+.hero-copy {
+  max-inline-size: 50rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-headline {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero-headline .serif-italic {
+  font-weight: 400;
+  padding-inline: 0.06em;
+}
+
+.hero-subheadline {
+  max-inline-size: 42rem;
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-block-start: 0.35rem;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 2.85rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+}
+
+.btn-white {
+  background-color: var(--color-white);
+  color: var(--color-brand);
+  box-shadow: 0 10px 26px rgba(13, 13, 18, 0.24);
+}
+
+.btn-white:hover {
+  background-color: #f0eeff;
+}
+
+.btn-ghost-on-brand {
+  background-color: rgba(13, 13, 18, 0.25);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-ghost-on-brand:hover {
+  background-color: rgba(13, 13, 18, 0.42);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn-brand {
+  background-color: var(--color-brand);
+  color: var(--color-white);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-brand:hover {
+  background-color: var(--color-brand-bright);
+}
+
+.btn-outline-dark {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--color-white);
+  border-color: var(--color-border-strong);
+}
+
+.btn-outline-dark:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-sm {
+  min-block-size: 2.25rem;
+  padding: 0.45rem 0.9rem;
+  font-size: var(--text-xs);
+}
+
+/* Bottom Hero Metrics Strip */
+.hero-metrics-bar {
+  position: relative;
+  z-index: 2;
+  inline-size: min(100%, var(--container-max));
+  margin-inline: auto;
+  margin-block-start: clamp(1.35rem, 2.6vh, 2.15rem);
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.hero-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hero-metric-value {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hero-metric-label {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 820px) {
+  .hero-metrics-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .hero-stage {
+    min-block-size: auto;
+    padding-block-end: 4.5rem;
+  }
+  .hero-actions {
+    inline-size: 100%;
+    flex-direction: column;
+  }
+  .hero-actions .btn {
+    inline-size: 100%;
+  }
+}

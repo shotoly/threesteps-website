@@ -1,0 +1,13 @@
+{
+  "name": "threesteps-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ThreeSteps LLC corporate showcase website with hardened local Ollama chat proxy.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
