@@ -140,27 +140,27 @@
       {
         pct: '99.85%',
         val: 99.85,
-        msg: 'Referral link copied! Amazing! Only 0.15% left — invite 2 more classmates to unlock your "Free" Legendary Pack!'
+        msg: 'Code copied. Only 0.15% left: invite 2 classmates to unlock your Legendary pack.'
       },
       {
         pct: '99.94%',
         val: 99.94,
-        msg: 'Link copied again! So close! Our algorithm switched to fractional WikiGems — just 3 group-chat shares remaining!'
+        msg: 'Copied again. Just 3 group-chat shares remaining.'
       },
       {
         pct: '99.982%',
         val: 99.98,
-        msg: 'Copied! Congratulations, you unlocked a Golden Shard Fragment (1 of 40 required for the remaining 0.018%).'
+        msg: 'Copied. You unlocked 1 of 40 Golden Shard Fragments for the final 0.018%.'
       },
       {
         pct: '99.996%',
         val: 99.99,
-        msg: 'Copied! Robin (CMO) personally applauds your unpaid acquisition labor. Invite 5 cousins to bridge the last 0.004%!'
+        msg: 'Copied. Robin (CMO) appreciates your unpaid acquisition work. Invite 5 cousins.'
       },
       {
         pct: '99.9999%',
         val: 99.99,
-        msg: 'Copied! Mathematical asymptote reached. Zero free packs distributed; CAC remains €0.00. Play now with code STEP-UP-5X!'
+        msg: 'Copied. Asymptote reached. Zero free packs issued, €0 acquisition cost.'
       }
     ];
 

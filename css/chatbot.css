@@ -1,6 +1,5 @@
 /* ==========================================================================
    ThreeSteps Customer Care™ — Floating Launcher & Non-Modal Popover Dialog
-   Connected to Local Uncensored Ollama Proxy (/api/chat)
    ========================================================================== */
 
 .chat-fab {
@@ -27,14 +26,6 @@
 
 .chat-fab:hover {
   background-color: var(--color-brand-bright);
-}
-
-.chat-fab-dot {
-  inline-size: 0.55rem;
-  block-size: 0.55rem;
-  border-radius: 50%;
-  background-color: var(--color-accent-mint);
-  box-shadow: 0 0 8px var(--color-accent-mint);
 }
 
 .chat-fab svg {
@@ -87,23 +78,8 @@
 }
 
 .chat-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.86);
-}
-
-.chat-status-indicator {
-  inline-size: 0.48rem;
-  block-size: 0.48rem;
-  border-radius: 50%;
-  background-color: var(--color-accent-mint);
-}
-
-.chat-status-indicator.is-offline {
-  background-color: var(--color-accent-danger);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .chat-close-btn {

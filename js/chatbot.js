@@ -1,7 +1,6 @@
 /**
- * ThreeSteps Customer Care™ — Streaming AI Client
- * Calls the same-origin relative `/api/chat` route only (zero CORS issues,
- * zero hardcoded IPs, ports, models, or secrets in frontend code).
+ * ThreeSteps Customer Care™ — Streaming Chat Client
+ * Connects exclusively to the relative `/api/chat` endpoint.
  */
 (function () {
   'use strict';
@@ -12,8 +11,6 @@
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
     const chatSendBtn = document.getElementById('chat-send-btn');
-    const statusDot = document.getElementById('chat-status-dot');
-    const statusText = document.getElementById('chat-status-text');
 
     if (!chatDialog || !chatMessages || !chatForm || !chatInput || !chatSendBtn) {
       return;
@@ -21,9 +18,6 @@
 
     const conversationHistory = [];
     let activeAbortController = null;
-
-    if (statusDot) statusDot.classList.remove('is-offline');
-    if (statusText) statusText.textContent = 'Self-Hosted Uncensored AI · Online';
 
     function scrollToBottom() {
       chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -77,14 +71,14 @@
       assistantBubble.className = 'chat-bubble chat-bubble--assistant';
       const typingEl = document.createElement('span');
       typingEl.className = 'chat-typing';
-      typingEl.textContent = 'Calibrating corporate bad faith…';
+      typingEl.textContent = 'Drafting response…';
       assistantBubble.appendChild(typingEl);
       chatMessages.appendChild(assistantBubble);
       scrollToBottom();
 
       activeAbortController = new AbortController();
       chatSendBtn.disabled = true;
-      chatSendBtn.textContent = 'Spinning…';
+      chatSendBtn.textContent = 'Sending…';
 
       let accumulated = '';
 
@@ -97,18 +91,15 @@
         });
 
         if (!resp.ok || !resp.body) {
-          let errMsg = `Customer Care returned HTTP ${resp.status}.`;
+          let errMsg = 'Support is temporarily unavailable. Please try again.';
           try {
             const errJson = await resp.json();
             if (errJson && errJson.error) errMsg = errJson.error;
           } catch {
-            // Keep default HTTP message
+            // Keep default message
           }
           throw new Error(errMsg);
         }
-
-        if (statusDot) statusDot.classList.remove('is-offline');
-        if (statusText) statusText.textContent = 'Self-Hosted Uncensored AI · Online';
 
         const reader = resp.body.getReader();
         const decoder = new TextDecoder();
@@ -136,14 +127,14 @@
               assistantBubble.innerHTML = formatSafeMarkdown(accumulated);
               scrollToBottom();
             } else if (packet.type === 'error') {
-              throw new Error(packet.error || 'Stream interrupted.');
+              throw new Error(packet.error || 'Connection interrupted. Please try again.');
             }
           }
         }
 
         const finalReply = accumulated.trim();
         if (!finalReply) {
-          throw new Error('Model returned an empty response. Try asking again!');
+          throw new Error('No reply received. Please try again.');
         }
 
         assistantBubble.innerHTML = formatSafeMarkdown(finalReply);
@@ -151,11 +142,9 @@
       } catch (err) {
         assistantBubble.remove();
         conversationHistory.pop();
-        if (statusDot) statusDot.classList.add('is-offline');
-        if (statusText) statusText.textContent = 'AI backend temporarily unavailable';
         appendBubble(
           'error',
-          `[Spin Engine Interrupted] ${err.message || 'Could not reach Customer Care AI.'}`
+          err.message || 'Support is temporarily unavailable. Please try again.'
         );
       } finally {
         activeAbortController = null;
