@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 334 334">
+  <defs>
+    <style>
+      .cls-1{fill:#391df2}
+      .cls-2{fill:#ffffff}
+    </style>
+  </defs>
+  <title>Asset 1</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <rect x="0" y="0" width="334" height="334" class="cls-1"/>
+    <polygon points="167.333,145.478 167.333,102.433 210.378,102.433 253.422,102.433 253.422,145.478 210.378,145.478 209.712,145.478 209.712,188.522 166.667,188.522 166.667,231.567 123.622,231.567 80.578,231.567 80.578,188.522 123.622,188.522 123.622,145.478 166.667,145.478" class="cls-2"/>
+  </g>
+</svg>
