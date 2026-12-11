@@ -6,6 +6,7 @@ node_modules
 *.log
 README.md
 ThreeSteps.md
-ThreeSteps_Logo_Reveal_Animation_1.html
+ThreeSteps_Logo_Reveal_Animation*.html
 Artboard-5.svg
 p2.svg
+icon_carre.svg

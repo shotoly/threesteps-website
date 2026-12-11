@@ -1,7 +1,7 @@
 /**
- * ThreeSteps LLC — GSAP 3.12.5 Mechanical & Editorial Brand Reveal
- * Faithfully adapted from ThreeSteps_Logo_Reveal_Animation_1.html for a
- * scrollable corporate hero stage (no 16:9 viewport lock, reduced-motion aware).
+ * ThreeSteps LLC — GSAP 3.12.5 Horizontal Brand Reveal
+ * Weighted Mechanical Ratchet Drum Act 1 + Horizontal Glide & Editorial Wave Act 2
+ * Adapted from ThreeSteps_Logo_Reveal_Animation.html for a scrollable hero stage.
  */
 (function () {
   'use strict';
@@ -66,7 +66,7 @@
 
     function getIconCenterOffsetX() {
       gsap.set(lockupEl, { scale: 1, x: 0, y: 0 });
-      gsap.set(iconWrapEl, { x: 0 });
+      gsap.set(iconWrapEl, { x: 0, y: 0 });
       const stageRect = stageEl.getBoundingClientRect();
       const iconRect = iconWrapEl.getBoundingClientRect();
       const stageCenterX = stageRect.left + stageRect.width / 2;
@@ -80,11 +80,11 @@
         masterTimeline = null;
       }
       gsap.set(lockupEl, { scale: 1, x: 0, y: 0 });
-      gsap.set(iconWrapEl, { x: 0 });
+      gsap.set(iconWrapEl, { x: 0, y: 0 });
       gsap.set(['#group-step-1', '#group-step-2', '#group-step-3'], { opacity: 0 });
       gsap.set('#steps-merged', { opacity: 1 });
-      gsap.set(['#label-1', '#label-2', '#label-3'], { y: '-110%', opacity: 0 });
-      gsap.set('#wordmark .char', { y: '0%', opacity: 1 });
+      gsap.set(['#label-1', '#label-2', '#label-3'], { yPercent: -105, opacity: 0 });
+      gsap.set('#wordmark .char', { yPercent: 0, opacity: 1 });
     }
 
     function buildAndPlayTimeline(startProgress) {
@@ -103,60 +103,72 @@
       gsap.set(['#step-1', '#step-2', '#step-3'], { x: -82, opacity: 1, force3D: true });
       gsap.set('#steps-merged', { opacity: 0 });
 
-      // Minimalist micro-labels ready below mask window
-      gsap.set(['#label-1', '#label-2', '#label-3'], { y: '110%', opacity: 0, force3D: true });
+      // Mechanical ratchet counter labels staged right below the drum window
+      gsap.set(['#label-1', '#label-2', '#label-3'], {
+        yPercent: 105,
+        opacity: 0,
+        force3D: true
+      });
 
       // Wordmark characters ready below editorial mask
-      gsap.set('#wordmark .char', { y: '115%', opacity: 0, force3D: true });
+      gsap.set('#wordmark .char', { yPercent: 115, opacity: 0, force3D: true });
 
       masterTimeline = gsap.timeline();
 
       // ===================================================================
-      // ACT 1: Mechanical Dead-Stop Piston Steps + Clean Minimal Micro-Labels
+      // ACT 1: Mechanical Piston Steps + Weighted Mechanical Ratchet Drum
       // ===================================================================
-      masterTimeline
-        .to('#step-1', { x: 0, duration: 0.28, ease: 'expo.out' }, 0.22)
-        .to('#label-1', { y: '0%', opacity: 0.84, duration: 0.26, ease: 'power3.out' }, 0.22);
 
+      // Step 1 (t = 0.22s): #step-1 slides in + #label-1 ("DISCOVERY") rolls into view
       masterTimeline
-        .to('#label-1', { y: '-110%', opacity: 0, duration: 0.2, ease: 'power2.in' }, 0.88)
-        .to('#step-2', { x: 0, duration: 0.28, ease: 'expo.out' }, 0.94)
-        .to('#label-2', { y: '0%', opacity: 0.84, duration: 0.26, ease: 'power3.out' }, 0.94);
+        .to('#step-1', { x: 0, duration: 0.36, ease: 'expo.out' }, 0.22)
+        .to('#label-1', { yPercent: 0, opacity: 0.85, duration: 0.48, ease: 'power3.out' }, 0.22);
 
+      // Step 2 (t = 1.26s): #step-2 slides in + #label-2 ("DEVELOPMENT") pushes #label-1 out
       masterTimeline
-        .to('#label-2', { y: '-110%', opacity: 0, duration: 0.2, ease: 'power2.in' }, 1.6)
-        .to('#step-3', { x: 0, duration: 0.28, ease: 'expo.out' }, 1.66)
-        .to('#label-3', { y: '0%', opacity: 0.84, duration: 0.26, ease: 'power3.out' }, 1.66);
+        .to('#step-2', { x: 0, duration: 0.36, ease: 'expo.out' }, 1.26)
+        .to('#label-1', { yPercent: -105, opacity: 0, duration: 0.46, ease: 'power3.out' }, 1.26)
+        .to('#label-2', { yPercent: 0, opacity: 0.85, duration: 0.46, ease: 'power3.out' }, 1.26);
 
-      // t = 1.96s: Seamless swap to unified staircase polygon (zero seams)
+      // Step 3 (t = 2.30s): #step-3 slides in + #label-3 ("DEPLOYMENT") pushes #label-2 out
       masterTimeline
-        .set('#steps-merged', { opacity: 1 }, 1.96)
-        .set(['#group-step-1', '#group-step-2', '#group-step-3'], { opacity: 0 }, 1.96);
+        .to('#step-3', { x: 0, duration: 0.36, ease: 'expo.out' }, 2.3)
+        .to('#label-2', { yPercent: -105, opacity: 0, duration: 0.46, ease: 'power3.out' }, 2.3)
+        .to('#label-3', { yPercent: 0, opacity: 0.85, duration: 0.46, ease: 'power3.out' }, 2.3);
+
+      // Seamless merge (t = 2.68s): instant swap to unified silhouette (zero seams)
+      masterTimeline
+        .set('#steps-merged', { opacity: 1 }, 2.68)
+        .set(['#group-step-1', '#group-step-2', '#group-step-3'], { opacity: 0 }, 2.68);
 
       // ===================================================================
       // ACT 2: Overlapped Glide + Option B Editorial Letter-by-Letter Wave
       // ===================================================================
+
+      // t = 3.34s: #label-3 ("DEPLOYMENT") rolls cleanly upward out of the drum window
       masterTimeline.to(
         '#label-3',
-        { y: '-110%', opacity: 0, duration: 0.22, ease: 'power2.in' },
-        2.32
+        { yPercent: -105, opacity: 0, duration: 0.28, ease: 'power2.in' },
+        3.34
       );
 
+      // t = 3.46s: Icon glides smoothly to final left lockup + subtle camera micro-breath
       masterTimeline
-        .to(iconWrapEl, { x: 0, duration: 0.72, ease: 'expo.inOut' }, 2.38)
-        .to(lockupEl, { scale: 1, duration: 0.95, ease: 'power3.out' }, 2.38);
+        .to(iconWrapEl, { x: 0, duration: 0.72, ease: 'expo.inOut' }, 3.46)
+        .to(lockupEl, { scale: 1, duration: 0.95, ease: 'power3.out' }, 3.46);
 
+      // t = 3.66s: Editorial letter-by-letter vertical wave on "ThreeSteps"
       masterTimeline.to(
         '#wordmark .char',
         {
-          y: '0%',
+          yPercent: 0,
           opacity: 1,
           duration: 0.62,
           stagger: 0.026,
           ease: 'power4.out',
           force3D: true
         },
-        2.56
+        3.66
       );
 
       if (typeof startProgress === 'number') {
@@ -199,7 +211,7 @@
       document.fonts && document.fonts.ready
         ? document.fonts.ready.catch(() => {})
         : Promise.resolve();
-    const fontTimeout = new Promise((resolve) => setTimeout(resolve, 500));
+    const fontTimeout = new Promise((resolve) => setTimeout(resolve, 600));
 
     Promise.race([fontsReady, fontTimeout]).then(() => {
       buildAndPlayTimeline();

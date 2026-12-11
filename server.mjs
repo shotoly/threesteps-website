@@ -354,7 +354,7 @@ async function handleChat(req, res) {
 async function handleStatic(req, res, pathname) {
   let targetPath = pathname === '/' ? '/index.html' : pathname;
   if (targetPath === '/favicon.ico') {
-    targetPath = '/assets/favicon.svg';
+    targetPath = '/assets/icon_carre.svg';
   }
 
   let decodedPath;
