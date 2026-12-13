@@ -276,6 +276,7 @@
     }
 
     // 6a. Adaptive Minimalist Cursor
+    document.documentElement.classList.add('has-custom-cursor');
     const cursorRoot = document.createElement('div');
     cursorRoot.className = 'custom-cursor';
     cursorRoot.setAttribute('aria-hidden', 'true');
