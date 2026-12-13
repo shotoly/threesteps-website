@@ -82,7 +82,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero & Horizontal 3-Step Ratchet Reveal -->
+    <!-- Hero & Vertical 3-Step Ratchet Reveal -->
     <section class="hero-stage" aria-labelledby="main-heading">
       <div class="hero-inner">
         <div class="brand-reveal-stage" id="brand-reveal-stage">
@@ -107,36 +107,36 @@
                     <rect x="0" y="80" width="80" height="40" />
                   </clipPath>
                   <clipPath id="clip-step-2">
-                    <path d="M40,40 H120 V80 H80 V82 H40 Z" />
+                    <path d="M40,40 L120,40 L120,80 L80,80 L80,82 L40,82 Z" />
                   </clipPath>
                   <clipPath id="clip-step-3">
-                    <path d="M80,0 H160 V40 H120 V42 H80 Z" />
+                    <path d="M80,0 L160,0 L160,40 L120,40 L120,42 L80,42 Z" />
                   </clipPath>
                 </defs>
 
-                <g id="group-step-1" clip-path="url(#clip-step-1)">
-                  <rect id="step-1" class="step-piston" x="0" y="80" width="80" height="40" fill="currentColor" />
-                </g>
-                <g id="group-step-2" clip-path="url(#clip-step-2)">
-                  <path id="step-2" class="step-piston" d="M40,40 H120 V80 H80 V82 H40 Z" fill="currentColor" />
-                </g>
-                <g id="group-step-3" clip-path="url(#clip-step-3)">
-                  <path id="step-3" class="step-piston" d="M80,0 H160 V40 H120 V42 H80 Z" fill="currentColor" />
+                <g id="steps-individual">
+                  <g clip-path="url(#clip-step-1)">
+                    <rect id="step-1" class="step-piston" x="0" y="80" width="80" height="40" fill="currentColor" />
+                  </g>
+                  <g clip-path="url(#clip-step-2)">
+                    <path id="step-2" class="step-piston" d="M40,40 L120,40 L120,80 L80,80 L80,82 L40,82 Z" fill="currentColor" />
+                  </g>
+                  <g clip-path="url(#clip-step-3)">
+                    <path id="step-3" class="step-piston" d="M80,0 L160,0 L160,40 L120,40 L120,42 L80,42 Z" fill="currentColor" />
+                  </g>
                 </g>
 
                 <path
                   id="steps-merged"
-                  d="M80 0 H160 V40 H120 V80 H80 V120 H0 V80 H40 V40 H80 Z"
+                  d="M0,120 L80,120 L80,80 L120,80 L120,40 L160,40 L160,0 L80,0 L80,40 L40,40 L40,80 L0,80 Z"
                   fill="currentColor"
                   opacity="0"
                 />
               </svg>
             </div>
 
-            <div class="wordmark-wrap">
-              <div class="wordmark-mask">
-                <div id="wordmark" aria-label="ThreeSteps"><span class="char">T</span><span class="char">h</span><span class="char">r</span><span class="char">e</span><span class="char">e</span><span class="char">S</span><span class="char">t</span><span class="char">e</span><span class="char">p</span><span class="char">s</span></div>
-              </div>
+            <div class="wordmark-mask">
+              <div id="wordmark" aria-label="ThreeSteps"><span class="char">T</span><span class="char">h</span><span class="char">r</span><span class="char">e</span><span class="char">e</span><span class="char">S</span><span class="char">t</span><span class="char">e</span><span class="char">p</span><span class="char">s</span></div>
             </div>
           </div>
         </div>
@@ -159,9 +159,6 @@
             </a>
             <button class="btn btn-ghost-on-brand" type="button" data-open-chat>
               <span>Customer Care™</span>
-            </button>
-            <button class="btn btn-ghost-on-brand btn-sm" id="btn-replay-intro" type="button">
-              <span>Replay</span>
             </button>
           </div>
         </div>

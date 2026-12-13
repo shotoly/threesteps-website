@@ -34,32 +34,33 @@
 }
 
 /* ==========================================================================
-   GSAP Horizontal Brand Reveal Stage (Weighted Ratchet Drum — Zero Clipping)
+   GSAP Vertical Brand Reveal Stage (Weighted Ratchet Drum — Zero Clipping)
    ========================================================================== */
 .brand-reveal-stage {
   position: relative;
-  inline-size: min(100%, 56rem);
-  min-block-size: clamp(7.25rem, 15vw, 11.5rem);
+  inline-size: min(100%, 48rem);
+  min-block-size: clamp(10.5rem, 22vw, 15rem);
   container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: 0.75rem 2.4rem;
+  padding-block: 0.5rem 0.75rem;
 }
 
 .lockup {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3.0cqw;
+  gap: clamp(0.85rem, 2.4cqw, 1.5rem);
   will-change: transform;
 }
 
 .icon-wrap {
   position: relative;
-  width: clamp(3.6rem, 14.5cqw, 9.2rem);
-  height: clamp(2.7rem, 10.875cqw, 6.9rem);
+  width: clamp(4.6rem, 15.5cqw, 9.4rem);
+  height: clamp(3.45rem, 11.625cqw, 7.05rem);
   flex-shrink: 0;
   will-change: transform;
 }
@@ -73,22 +74,17 @@
 }
 
 .step-piston {
-  will-change: transform;
-}
-
-.wordmark-wrap {
-  transform: translateY(0.35cqw);
-  display: flex;
-  align-items: center;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 /* Generous outer mask so italic slant & "p" descender are NEVER clipped */
 .wordmark-mask {
   overflow: hidden;
-  font-size: clamp(2.25rem, 6.8cqw, 4.4rem);
-  line-height: 1;
-  padding: 0.24em 0.2em 0.38em 0.12em;
-  margin: -0.24em -0.2em -0.38em -0.12em;
+  font-size: clamp(2.1rem, 6.2cqw, 3.95rem);
+  line-height: 1.15;
+  padding: 0.22em 0.22em 0.34em 0.14em;
+  margin: -0.22em -0.22em -0.34em -0.14em;
 }
 
 #wordmark {
@@ -96,9 +92,10 @@
   font-style: italic;
   font-weight: 400;
   font-size: 1em;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  text-align: center;
   color: var(--fg);
 }
 
@@ -108,14 +105,14 @@
   will-change: transform, opacity;
 }
 
-/* Act 1: Mechanical Ratchet Micro-Labels (Weighted Drum Counter Window) */
+/* Act 1: Mechanical Ratchet Micro-Labels Beneath Centered Staircase */
 .micro-label-window {
   position: absolute;
   left: 50%;
-  bottom: 0.25rem;
+  top: calc(50% + clamp(2.4rem, 6.8cqw, 4.5rem));
   transform: translateX(-50%);
   width: min(88cqw, 24rem);
-  height: clamp(1.1rem, 1.8cqw, 1.35rem);
+  height: clamp(1.1rem, 1.9cqw, 1.4rem);
   overflow: hidden;
   pointer-events: none;
   z-index: 10;
@@ -131,9 +128,9 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: clamp(0.72rem, 1.18cqw, 0.86rem);
-  line-height: clamp(1.1rem, 1.8cqw, 1.35rem);
+  font-weight: 300;
+  font-size: clamp(0.72rem, 1.25cqw, 0.88rem);
+  line-height: clamp(1.1rem, 1.9cqw, 1.4rem);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   white-space: nowrap;
