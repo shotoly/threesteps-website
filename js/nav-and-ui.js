@@ -101,7 +101,12 @@
           lightboxImg.width = img.naturalWidth || Number(img.getAttribute('width')) || 1024;
           lightboxImg.height = img.naturalHeight || Number(img.getAttribute('height')) || 760;
           lightboxTitle.textContent = title;
-          lightboxDialog.showModal();
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+            document.startViewTransition(() => lightboxDialog.showModal());
+          } else {
+            lightboxDialog.showModal();
+          }
         });
       });
 

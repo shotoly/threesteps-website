@@ -1,0 +1,289 @@
+/* ==========================================================================
+   ThreeSteps LLC — High-Craft Motion, View Transitions, Cursor & Micro-UI
+   Strictly GPU-composited properties (transform, opacity, clip-path, color).
+   Zero `transition: all`, zero layout-thrashing properties, full a11y support.
+   ========================================================================== */
+
+/* 1. Native Cross-Document & Same-Document View Transitions (Zero White Flash) */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-fade-out 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Reading Scroll Progress Hairline (GPU scaleX only) */
+.scroll-progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  background-color: var(--color-brand-bright);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 3. Smooth Section Continuity (Removes Harsh Seams) */
+.section {
+  position: relative;
+  border-block-end-color: rgba(255, 255, 255, 0.06);
+}
+
+.section-light {
+  border-block-end-color: rgba(13, 13, 18, 0.08);
+}
+
+/* 4. Micro-Interactions: Animated Underlines & Precision Hover States */
+.site-header.is-wide .site-menu a:not(.nav-cta-link),
+.footer-nav a,
+.footer-link-btn {
+  position: relative;
+}
+
+.site-header.is-wide .site-menu a:not(.nav-cta-link)::after,
+.footer-nav a::after,
+.footer-link-btn::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.85rem;
+  inset-block-end: 0.32rem;
+  block-size: 1px;
+  background-color: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.7;
+  transition: transform 0.28s var(--ease-out-expo), opacity 0.2s ease;
+}
+
+.footer-nav a::after,
+.footer-link-btn::after {
+  inset-inline: 0;
+  inset-block-end: -0.18rem;
+}
+
+.site-header.is-wide .site-menu a:not(.nav-cta-link):hover::after,
+.site-header.is-wide .site-menu a:not(.nav-cta-link)[aria-current="true"]::after,
+.footer-nav a:hover::after,
+.footer-link-btn:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.site-header.is-wide .site-menu a:not(.nav-cta-link)[aria-current="true"] {
+  color: var(--color-white);
+}
+
+/* Crisp Button Press & Arrow Slide (GPU transform only) */
+.btn {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+.btn svg {
+  transition: transform 0.24s var(--ease-out-expo);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: scale(0.975);
+}
+
+/* Subtle Showcase Card & Media Polish */
+.showcase-figure {
+  transition: border-color 0.24s ease, transform 0.32s var(--ease-out-expo);
+}
+
+.screenshot-zoom-btn img {
+  will-change: transform;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.zoom-badge {
+  transition: opacity 0.22s ease, transform 0.24s var(--ease-out-expo), background-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-figure:hover {
+    transform: translateY(-2px);
+  }
+
+  .showcase-figure:hover .zoom-badge {
+    transform: translateY(-2px);
+    background-color: var(--color-brand);
+  }
+}
+
+/* Step, Exec & Roadmap Cards Subtle Top-Rule Accent */
+.step-card,
+.exec-card,
+.roadmap-card {
+  transition: border-color 0.24s ease;
+}
+
+.step-card:hover,
+.exec-card:hover,
+.roadmap-card:hover {
+  border-block-start-color: var(--color-brand-bright);
+}
+
+/* Lightbox Native Entry Transition */
+.lightbox-dialog[open] {
+  animation: vt-fade-in 220ms var(--ease-out-expo) both;
+}
+
+/* 5. Desktop-Only Adaptive Custom Cursor (@media pointer: fine) */
+.custom-cursor {
+  display: none;
+}
+
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .custom-cursor.is-visible {
+    opacity: 1;
+  }
+
+  .custom-cursor.is-hidden {
+    opacity: 0;
+  }
+
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .custom-cursor-dot {
+    inline-size: 6px;
+    block-size: 6px;
+    margin-inline-start: -3px;
+    margin-block-start: -3px;
+    background-color: var(--color-white);
+    mix-blend-mode: difference;
+    transition:
+      scale 0.18s var(--ease-out-expo),
+      opacity 0.18s ease;
+  }
+
+  .custom-cursor-ring {
+    inline-size: 30px;
+    block-size: 30px;
+    margin-inline-start: -15px;
+    margin-block-start: -15px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background-color: transparent;
+    mix-blend-mode: difference;
+    display: grid;
+    place-items: center;
+    transition:
+      scale 0.24s var(--ease-out-expo),
+      background-color 0.22s ease,
+      border-color 0.22s ease,
+      opacity 0.2s ease;
+  }
+
+  .custom-cursor-label {
+    font-family: var(--font-sans);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    opacity: 0;
+    scale: 0.7;
+    transition: opacity 0.18s ease, scale 0.2s var(--ease-out-expo);
+  }
+
+  /* Interactive Hover State (Links & Buttons) */
+  .custom-cursor[data-mode="interactive"] .custom-cursor-ring {
+    scale: 1.55;
+    border-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .custom-cursor[data-mode="interactive"] .custom-cursor-dot {
+    scale: 0.5;
+  }
+
+  /* Media Inspect Hover State (WikiCards Screenshots) */
+  .custom-cursor[data-mode="media"] .custom-cursor-ring {
+    scale: 2.25;
+    mix-blend-mode: normal;
+    background-color: var(--color-brand);
+    border-color: var(--color-white);
+  }
+
+  .custom-cursor[data-mode="media"] .custom-cursor-dot {
+    opacity: 0;
+  }
+
+  .custom-cursor[data-mode="media"] .custom-cursor-label {
+    opacity: 1;
+    scale: 0.55;
+  }
+}
+
+/* Reduced Motion Override: Keep All Content Instant & Static */
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none !important;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+
+  .lightbox-dialog[open] {
+    animation: none;
+  }
+}

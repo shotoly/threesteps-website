@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="/css/intro.css" />
   <link rel="stylesheet" href="/css/layout.css" />
   <link rel="stylesheet" href="/css/chatbot.css" />
+  <link rel="stylesheet" href="/css/motion.css" />
 </head>
 <body>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
@@ -77,6 +78,7 @@
         </ul>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -661,8 +663,10 @@
   </dialog>
 
   <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/js/intro.js" defer></script>
   <script src="/js/nav-and-ui.js" defer></script>
+  <script src="/js/motion.js" defer></script>
   <script src="/js/chatbot.js" defer></script>
 </body>
 </html>
